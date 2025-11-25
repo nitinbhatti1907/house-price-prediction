@@ -1,0 +1,8 @@
+# Hugging Face Spaces config
+title: House Price Prediction
+emoji: 🏠
+colorFrom: indigo
+colorTo: cyan
+sdk: docker
+app_port: 8000
+pinned: false
