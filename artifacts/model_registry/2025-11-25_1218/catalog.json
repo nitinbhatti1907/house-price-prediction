@@ -1,0 +1,93 @@
+{
+  "model_version": "2025-11-25_1218",
+  "data_timestamp": "2025-11-25",
+  "provinces": [
+    "Alberta",
+    "British Columbia",
+    "Manitoba",
+    "New Brunswick",
+    "Newfoundland and Labrador",
+    "Nova Scotia",
+    "Ontario",
+    "Quebec",
+    "Saskatchewan"
+  ],
+  "cities_by_province": {
+    "Alberta": [
+      "Airdrie",
+      "Calgary",
+      "Edmonton",
+      "Lethbridge",
+      "Medicine Hat",
+      "Red Deer"
+    ],
+    "British Columbia": [
+      "Abbotsford",
+      "Burnaby",
+      "Kamloops",
+      "Kelowna",
+      "Maple Ridge",
+      "Nanaimo",
+      "New Westminster",
+      "Prince George",
+      "Vancouver",
+      "Victoria",
+      "White Rock"
+    ],
+    "Manitoba": [
+      "Winnipeg"
+    ],
+    "New Brunswick": [
+      "Moncton",
+      "Saint John"
+    ],
+    "Newfoundland and Labrador": [
+      "St. John's"
+    ],
+    "Nova Scotia": [
+      "Halifax"
+    ],
+    "Ontario": [
+      "Barrie",
+      "Brantford",
+      "Caledon",
+      "Guelph",
+      "Hamilton",
+      "Kingston",
+      "Kitchener",
+      "London",
+      "Oshawa",
+      "Ottawa",
+      "Peterborough",
+      "Regina",
+      "Saskatoon",
+      "Sault Ste. Marie",
+      "St. Catharines",
+      "Sudbury",
+      "Thunder Bay",
+      "Toronto",
+      "Windsor",
+      "Winnipeg"
+    ],
+    "Quebec": [
+      "Montreal",
+      "Quebec",
+      "Sherbrooke",
+      "Trois-Rivieres"
+    ],
+    "Saskatchewan": [
+      "Regina",
+      "Saskatoon"
+    ]
+  },
+  "ranges": {
+    "Number_Beds": {
+      "min": 1,
+      "max": 8
+    },
+    "Number_Baths": {
+      "min": 1,
+      "max": 6
+    }
+  }
+}

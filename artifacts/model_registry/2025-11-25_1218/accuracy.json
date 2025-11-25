@@ -1,0 +1,72 @@
+{
+  "method": "oof_groupkfold_city_mape",
+  "global_accuracy": 0.6494719176023587,
+  "by_province_city": {
+    "Alberta": {
+      "Airdrie": 0.7624315104087382,
+      "Calgary": 0.6881310240578173,
+      "Edmonton": 0.6249278580748197,
+      "Lethbridge": 0.6894090811887139,
+      "Medicine Hat": 0.7005137349970958,
+      "Red Deer": 0.590994293422487
+    },
+    "British Columbia": {
+      "Abbotsford": 0.5961363078423854,
+      "Burnaby": 0.7371675094178849,
+      "Kamloops": 0.13026528440578655,
+      "Kelowna": 0.5077099251901634,
+      "Maple Ridge": 0.7214079905998798,
+      "Nanaimo": 0.42241705959449927,
+      "New Westminster": 0.7633292218661133,
+      "Prince George": 0.0,
+      "Vancouver": 0.6586661263389855,
+      "Victoria": 0.6539235540446393,
+      "White Rock": 0.6819664117190114
+    },
+    "Manitoba": {
+      "Winnipeg": 0.6201952876695377
+    },
+    "New Brunswick": {
+      "Moncton": 0.750352705247596,
+      "Saint John": 0.3097658618565631
+    },
+    "Newfoundland and Labrador": {
+      "St. John's": 0.5209046855575789
+    },
+    "Nova Scotia": {
+      "Halifax": 0.6216496686129983
+    },
+    "Ontario": {
+      "Barrie": 0.7866373212395248,
+      "Brantford": 0.7819046066244133,
+      "Caledon": 0.7594246270390727,
+      "Guelph": 0.7546990221175357,
+      "Hamilton": 0.7726073923802875,
+      "Kingston": 0.7186974174540299,
+      "Kitchener": 0.7838282253556805,
+      "London": 0.6729415293195791,
+      "Oshawa": 0.8095798604086486,
+      "Ottawa": 0.6386757320975931,
+      "Peterborough": 0.7454937147835947,
+      "Regina": 0.41901915024561653,
+      "Saskatoon": 0.813141722716801,
+      "Sault Ste. Marie": 0.12288596397153517,
+      "St. Catharines": 0.739049236856409,
+      "Sudbury": 0.27315423256937754,
+      "Thunder Bay": 0.1398741757962365,
+      "Toronto": 0.6722143128047811,
+      "Windsor": 0.4579545275945247,
+      "Winnipeg": 0.7920151185031916
+    },
+    "Quebec": {
+      "Montreal": 0.5994575395236676,
+      "Quebec": 0.5631565304695707,
+      "Sherbrooke": 0.7435873222484177,
+      "Trois-Rivieres": 0.6271752814670213
+    },
+    "Saskatchewan": {
+      "Regina": 0.44319079079685386,
+      "Saskatoon": 0.6953721372165147
+    }
+  }
+}
