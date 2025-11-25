@@ -2,12 +2,12 @@
 title: House Price Prediction
 emoji: 🏠
 colorFrom: indigo
-colorTo: cyan
+colorTo: blue
 sdk: docker
 app_port: 8000
 pinned: false
 license: mit
-short_description: FastAPI + scikit-learn price predictor with UI (Docker on Spaces).
+short_description: FastAPI + scikit-learn house price predictor.
 ---
 
 # House Price Prediction
