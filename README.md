@@ -1,3 +1,15 @@
+---
+title: House Price Prediction
+emoji: 🏠
+colorFrom: indigo
+colorTo: cyan
+sdk: docker
+app_port: 8000
+pinned: false
+license: mit
+short_description: FastAPI + scikit-learn price predictor with UI (Docker on Spaces).
+---
+
 # House Price Prediction
 
 An end-to-end ML app that predicts Canadian **house prices** from **Province, City, Beds, Baths**.
