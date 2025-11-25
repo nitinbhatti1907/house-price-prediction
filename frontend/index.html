@@ -1,10 +1,10 @@
 <!doctype html>
 <html lang="en">
-
 <head>
   <meta charset="utf-8" />
   <title>House Price Prediction</title>
   <meta name="viewport" content="width=device-width,initial-scale=1" />
+
   <!-- Tailwind (CDN) -->
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -23,16 +23,59 @@
       }
     }
   </script>
+
+  <!-- Choices.js (for beautiful selects) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css">
+  <style>
+    /* Dark-theme polish for the dropdowns (Choices.js) */
+    .choices {
+      color: #e5e7eb;
+      width: 100%;
+    }
+    .choices__inner {
+      background: rgba(30, 41, 59, 0.7);
+      border: 1px solid #334155;
+      border-radius: 0.75rem;       /* rounded-xl */
+      min-height: 3rem;
+      padding: .55rem .75rem;
+    }
+    .choices[data-type*=select-one] .choices__inner { padding-bottom: .55rem; }
+    .choices__placeholder { color:#94a3b8; opacity:1; }
+    .choices__list--dropdown,
+    .choices__list[aria-expanded] {
+      background: #0f172a;          /* slate-900-ish */
+      border: 1px solid #334155;
+      border-radius: 0.75rem;
+      overflow: hidden;
+      box-shadow: 0 20px 40px rgba(0,0,0,.45);
+    }
+    .choices__list--dropdown .choices__item--selectable,
+    .choices__list[aria-expanded] .choices__item--selectable {
+      color:#e5e7eb; padding:.65rem .9rem;
+    }
+    .choices__list--dropdown .choices__item--selectable.is-highlighted,
+    .choices__list[aria-expanded] .choices__item--selectable.is-highlighted {
+      background: #1f2937;          /* slate-800-ish */
+      color:#e5e7eb;
+    }
+    .choices__list--dropdown .choices__item--choice { border:0; }
+    .choices[data-type*=select-one]::after {
+      border-color: #22d3ee transparent transparent transparent; /* cyan-400 caret */
+    }
+    .choices.is-open[data-type*=select-one]::after {
+      border-color: transparent transparent #22d3ee transparent;
+    }
+  </style>
+
   <link rel="stylesheet" href="./main.css" />
 </head>
 
 <body class="min-h-screen bg-surface text-slate-100 antialiased relative">
-  <!-- background pattern -->
+  <!-- subtle background bars -->
   <div class="pattern pointer-events-none"></div>
 
   <header class="max-w-6xl mx-auto px-6 pt-10 pb-4">
     <div class="flex items-center gap-3">
-      <!-- tiny house+chart mark -->
       <svg width="36" height="36" viewBox="0 0 48 48" class="shrink-0">
         <defs>
           <linearGradient id="g1" x1="0" y1="0" x2="1" y2="1">
@@ -40,54 +83,49 @@
             <stop offset="1" stop-color="#22d3ee" />
           </linearGradient>
         </defs>
-        <path d="M8 22 24 10l16 12v18a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V22Z" fill="url(#g1)" opacity=".2" />
-        <path d="M8 22 24 10l16 12" stroke="url(#g1)" stroke-width="2" fill="none" />
-        <path d="M16 30l5-6 5 4 6-8" stroke="#60a5fa" stroke-width="2" fill="none" />
+        <path d="M8 22 24 10l16 12v18a2 2 0 0 1-2 2H10a2 2 0 0 1-2-2V22Z" fill="url(#g1)" opacity=".2"/>
+        <path d="M8 22 24 10l16 12" stroke="url(#g1)" stroke-width="2" fill="none"/>
+        <path d="M16 30l5-6 5 4 6-8" stroke="#60a5fa" stroke-width="2" fill="none"/>
       </svg>
       <div>
         <h1 class="text-3xl md:text-4xl font-extrabold tracking-tight">
-          House <span class="bg-gradient-to-r from-brand-400 to-cyan-400 bg-clip-text text-transparent">Price
-            Prediction</span>
+          House <span class="bg-gradient-to-r from-brand-400 to-cyan-400 bg-clip-text text-transparent">Price Prediction</span>
         </h1>
-        <p class="text-slate-400 text-sm md:text-base mt-1">Select a province and city, enter beds & baths — get an
-          instant estimate.</p>
+        <p class="text-slate-400 text-sm md:text-base mt-1">
+          Select a province and city, enter beds & baths — get an instant estimate.
+        </p>
       </div>
     </div>
   </header>
 
   <main class="max-w-6xl mx-auto px-6 pb-16">
     <div class="grid md:grid-cols-2 gap-6 items-stretch">
-      <!-- left: form card -->
+      <!-- Form card -->
       <section class="rounded-2xl bg-card/80 border border-slate-800 p-6 md:p-8 shadow-glow relative overflow-hidden">
-        <!-- decorative skyline -->
         <svg class="absolute -right-6 -top-6 w-52 h-52 opacity-10" viewBox="0 0 200 200" fill="none">
-          <path d="M20 160h160v20H20zM30 120h20v40H30zM70 90h20v70H70zM110 110h20v50h-20zM150 70h20v90h-20z"
-            fill="#60a5fa" />
-          <path d="M20 160h160" stroke="#60a5fa" stroke-width="2" opacity=".35" />
+          <path d="M20 160h160v20H20zM30 120h20v40H30zM70 90h20v70H70zM110 110h20v50h-20zM150 70h20v90h-20z" fill="#60a5fa"/>
+          <path d="M20 160h160" stroke="#60a5fa" stroke-width="2" opacity=".35"/>
         </svg>
 
         <form id="predict-form" class="grid grid-cols-1 md:grid-cols-2 gap-6">
           <!-- Province -->
           <label class="flex flex-col gap-2">
             <span class="text-slate-300">Province</span>
-            <select id="province" required
-              class="h-12 rounded-xl bg-slate-800/70 border border-slate-700 px-4 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-            </select>
+            <select id="province" required class="w-full"></select>
           </label>
 
           <!-- City -->
           <label class="flex flex-col gap-2">
             <span class="text-slate-300">City</span>
-            <select id="city" required
-              class="h-12 rounded-xl bg-slate-800/70 border border-slate-700 px-4 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500">
-            </select>
+            <select id="city" required class="w-full"></select>
           </label>
 
           <!-- Beds -->
           <label class="flex flex-col gap-2">
             <span class="text-slate-300">Beds</span>
             <input id="beds" type="number" min="1" step="1" required
-              class="h-12 rounded-xl bg-slate-800/70 border border-slate-700 px-4 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                   class="h-12 rounded-xl bg-slate-800/70 border border-slate-700 px-4 text-slate-100
+                          focus:outline-none focus:ring-2 focus:ring-cyan-500">
             <p id="bedsHelp" class="hidden text-sm mt-1"></p>
           </label>
 
@@ -95,7 +133,8 @@
           <label class="flex flex-col gap-2">
             <span class="text-slate-300">Baths</span>
             <input id="baths" type="number" min="1" step="1" required
-              class="h-12 rounded-xl bg-slate-800/70 border border-slate-700 px-4 text-slate-100 focus:outline-none focus:ring-2 focus:ring-cyan-500">
+                   class="h-12 rounded-xl bg-slate-800/70 border border-slate-700 px-4 text-slate-100
+                          focus:outline-none focus:ring-2 focus:ring-cyan-500">
             <p id="bathsHelp" class="hidden text-sm mt-1"></p>
           </label>
 
@@ -106,20 +145,18 @@
             </button>
           </div>
 
-          <!-- Global alert (pretty message instead of raw JSON) -->
+          <!-- Pretty alert -->
           <div id="formAlert" class="hidden md:col-span-2 rounded-xl border px-4 py-3 text-sm"></div>
         </form>
-
       </section>
 
-      <!-- right: result / insights card -->
+      <!-- Results card -->
       <aside class="rounded-2xl bg-card/80 border border-slate-800 p-6 md:p-8 shadow-glow flex flex-col gap-5">
         <div class="flex items-center justify-between">
           <div>
             <h2 class="text-lg font-semibold">Estimated Price</h2>
             <p class="text-slate-400 text-xs">Based on province, city, beds & baths</p>
           </div>
-          <!-- decorative coin/price svg -->
           <svg class="w-10 h-10" viewBox="0 0 48 48">
             <defs>
               <linearGradient id="g2" x1="0" y1="0" x2="1" y2="1">
@@ -127,8 +164,8 @@
                 <stop offset="1" stop-color="#60a5fa" />
               </linearGradient>
             </defs>
-            <circle cx="24" cy="24" r="20" fill="url(#g2)" opacity=".15" />
-            <path d="M16 24h16M24 16v16" stroke="#60a5fa" stroke-width="2" stroke-linecap="round" />
+            <circle cx="24" cy="24" r="20" fill="url(#g2)" opacity=".15"/>
+            <path d="M16 24h16M24 16v16" stroke="#60a5fa" stroke-width="2" stroke-linecap="round"/>
           </svg>
         </div>
 
@@ -137,16 +174,13 @@
           <div id="versionText" class="text-xs text-slate-400 mt-1">model: —</div>
         </div>
 
-        <!-- Expected accuracy % (new) -->
         <div id="accWrap" class="rounded-lg bg-surface/60 border border-slate-800 p-4 text-center hidden">
           <div class="text-slate-400 text-xs mb-1">
-            Expected accuracy
-            <span title="Out-of-fold accuracy for this city (100 − MAPE). Higher is better.">ⓘ</span>
+            Expected accuracy <span title="Out-of-fold accuracy for this city (100 − MAPE). Higher is better.">ⓘ</span>
           </div>
           <div id="accText" class="font-semibold">—</div>
         </div>
 
-        <!-- Likely range (optional) -->
         <div id="rangeWrap" class="rounded-lg bg-surface/60 border border-slate-800 p-4 text-center hidden">
           <div class="text-slate-400 text-xs mb-1">Likely range</div>
           <div id="rangeText" class="font-semibold">—</div>
@@ -164,13 +198,14 @@
           </div>
         </div>
 
-        <p class="text-xs text-slate-500">This estimate is generated by a machine-learning model and may not reflect
-          current market conditions.</p>
+        <p class="text-xs text-slate-500">
+          This estimate is generated by a machine-learning model and may not reflect current market conditions.
+        </p>
       </aside>
     </div>
   </main>
 
+  <script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
   <script src="./main.js"></script>
 </body>
-
 </html>
