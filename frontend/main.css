@@ -1,0 +1,18 @@
+/* subtle radial bg + tiled house pattern */
+.pattern {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(1200px 600px at 20% -10%, rgba(59,130,246,0.12), transparent 60%),
+    radial-gradient(900px 500px at 80% 0%, rgba(34,211,238,0.10), transparent 55%),
+    #0f1115;
+}
+.pattern::after{
+  content:"";
+  position:absolute; inset:0; opacity:.08;
+  background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M10 70h20v20H10zM40 60h20v30H40zM70 50h20v40H70zM100 40h10v50h-10z' fill='%2360a5fa'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  background-repeat: repeat;
+  mask-image: radial-gradient(ellipse at center, black 40%, transparent 70%);
+}

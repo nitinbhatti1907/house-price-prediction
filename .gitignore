@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Editors/OS
+.vscode/
+.idea/
+.DS_Store
+
+# Data (don’t push raw kaggle CSVs)
+data/raw/*
+
+# Training caches
+*.log
+
+# Node/Tailwind (not used here, but future-proof)
+node_modules/
+
+# Artifacts: keep latest model, ignore other versions
+artifacts/model_registry/*
+!artifacts/model_registry/latest.json
+# Allow the version pointed to by latest.json after you commit it
