@@ -14,6 +14,9 @@ short_description: FastAPI + scikit-learn house price predictor.
 
 An end-to-end ML app that predicts Canadian **house prices** from **Province, City, Beds, Baths**.
 
+🔗 Live Demo: https://nb1907-house-price-prediction.hf.space/
+Try to predict the price of the house with accuracy metrix by providing the value of province and city along with the number of beds and baths.
+
 **Stack**
 - **Training**: scikit-learn + `GridSearchCV` + **GroupKFold(by City)**
 - **Uncertainty & Accuracy** *(optional)*: Conformal **90% prediction range** and **city-level expected accuracy %** (from OOF MAPE)
